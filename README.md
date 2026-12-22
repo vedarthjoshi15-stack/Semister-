@@ -1,0 +1,40 @@
+# Semester · By Vyoma
+
+A private academic workspace for students. Sign in with Google, set up your college, semester, division and practical batch, then add subjects and deadlines. Connecting Classroom is optional.
+
+## Run the demo
+
+Use Node 24 and npm. From a fresh checkout run
+
+```sh
+npm ci
+npx prisma generate
+npm run dev
+```
+
+Visit [localhost:3000](http://localhost:3000) and select **Explore demo workspace**. This loads fictional example records for the requested NMIET profile in tab storage. Leaving the demo clears them. Never enter real student data in the demo.
+
+Try adding an assignment with a checklist, marking it complete, adding a note in Academic Drive, finding it with Ctrl/Cmd + K and starring it. Try switching between dark and light mode and checking the calendar.
+
+## Real workspaces
+
+Follow [Setup](SETUP.md) to configure PostgreSQL, Google OAuth, Classroom and optional integrations. Credentials belong to the operator. Students never supply developer keys. Connected mode uses real Google APIs. The fixture workspace never starts a sync.
+
+The dashboard uses the selected time zone, timetable, deadlines, syllabus progress, Classroom announcements and imported resources. Enter personal deadlines in the device time zone. Weekly sessions use profile wall time. Notifications are in-app only. Local completion does not submit coursework.
+
+## Repository
+
+- `app/` contains the Next.js App Router UI, forms, illustration and route handlers.
+- `components/ui/` contains the local shadcn-style Radix button.
+- `lib/` contains validation, authentication, Prisma access, sync, Google, storage and demo data.
+- `prisma/` contains the schema and initial PostgreSQL migration.
+- `tests/` runs unit tests and an isolated PostgreSQL integration suite.
+- `.github/workflows/ci.yml` and `vercel.json` configure checks and scheduling.
+
+See [Architecture](ARCHITECTURE.md), [API](API.md), [Security](SECURITY.md) and [Contributing](CONTRIBUTING.md).
+
+## MVP boundaries
+
+One active academic profile per account. Subjects and unit labels group personal content. Renaming a label does not move existing files. Folder categories are virtual. Recent items last for the current page. Search runs over the current user's loaded snapshot. File preview and download cover private PDF, PNG and JPEG uploads. Drive links open with Google's own permissions. Faculty search uses entered metadata. There is no roster lookup.
+
+No OCR, external calendar write-back, push notifications, offline replication, Redis, analytics suite, vector index or persistent AI history. Gemini can use selected personal uploads. It cannot read a protected Google link. Before an institutional rollout, validate live services and policies, harden file processing and rate limiting, and load-test sync against expected enrollment.

@@ -1,0 +1,459 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   String               @id @default(cuid())
+  account              Account?
+  sessions             Session[]
+  connection           ClassroomConnection?
+  ownsInstitution      Institution[]
+  ownsDepartment       Department[]
+  ownsSemester         Semester[]
+  ownsAcademicProfile  AcademicProfile[]
+  ownsCourse           Course[]
+  ownsCourseMembership CourseMembership[]
+  ownsClassroomTopic   ClassroomTopic[]
+  ownsMaterial         Material[]
+  ownsAttachment       Attachment[]
+  ownsFolder           Folder[]
+  ownsPersonalFile     PersonalFile[]
+  ownsAssignment       Assignment[]
+  ownsSubmission       Submission[]
+  ownsAnnouncement     Announcement[]
+  ownsTimetableSession TimetableSession[]
+  ownsSyllabus         Syllabus[]
+  ownsSyllabusUnit     SyllabusUnit[]
+  ownsSyllabusTopic    SyllabusTopic[]
+  ownsStudyProgress    StudyProgress[]
+  ownsPersonalNote     PersonalNote[]
+  ownsFavourite        Favourite[]
+  ownsReminder         Reminder[]
+  ownsNotification     Notification[]
+  ownsSyncJob          SyncJob[]
+  ownsSyncLog          SyncLog[]
+  ownsAIConversation   AIConversation[]
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+}
+
+model Account {
+  subject   String   @id
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expires   DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model ClassroomConnection {
+  userId    String    @id
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String?
+  state     String?
+  verifier  String?
+  expires   DateTime?
+  lastSync  DateTime?
+  lease     DateTime?
+  archived  Boolean   @default(false)
+  status    String    @default("Disconnected")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Institution {
+  relatedDepartment Department[]
+  userId            String
+  user              User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                String
+  data              Json
+  source            String       @default("personal")
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model Department {
+  relatedSemester Semester[]
+  institutionId   String?
+  institution     Institution? @relation(fields: [userId, institutionId], references: [userId, id], onDelete: Cascade, onUpdate: NoAction)
+  userId          String
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id              String
+  data            Json
+  source          String       @default("personal")
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, institutionId])
+  @@index([userId, source])
+}
+
+model Semester {
+  relatedAcademicProfile AcademicProfile[]
+  departmentId           String?
+  department             Department?       @relation(fields: [userId, departmentId], references: [userId, id], onDelete: Cascade, onUpdate: NoAction)
+  userId                 String
+  user                   User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                     String
+  data                   Json
+  source                 String            @default("personal")
+  createdAt              DateTime          @default(now())
+  updatedAt              DateTime          @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, departmentId])
+  @@index([userId, source])
+}
+
+model AcademicProfile {
+  semesterId String?
+  semester   Semester? @relation(fields: [userId, semesterId], references: [userId, id], onDelete: Cascade, onUpdate: NoAction)
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id         String
+  data       Json
+  source     String    @default("personal")
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, semesterId])
+  @@index([userId, source])
+}
+
+model Course {
+  relatedSubmission       Submission[]
+  relatedAttachment       Attachment[]
+  relatedAnnouncement     Announcement[]
+  relatedAssignment       Assignment[]
+  relatedMaterial         Material[]
+  relatedClassroomTopic   ClassroomTopic[]
+  relatedCourseMembership CourseMembership[]
+  userId                  String
+  user                    User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                      String
+  data                    Json
+  source                  String             @default("personal")
+  createdAt               DateTime           @default(now())
+  updatedAt               DateTime           @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model CourseMembership {
+  courseId  String?
+  course    Course?  @relation(fields: [userId, courseId], references: [userId, id], onDelete: Cascade, onUpdate: NoAction)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, courseId])
+  @@index([userId, source])
+}
+
+model ClassroomTopic {
+  courseId  String?
+  course    Course?  @relation(fields: [userId, courseId], references: [userId, id], onDelete: Cascade, onUpdate: NoAction)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, courseId])
+  @@index([userId, source])
+}
+
+model Material {
+  courseId  String?
+  course    Course?  @relation(fields: [userId, courseId], references: [userId, id], onDelete: Cascade, onUpdate: NoAction)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, courseId])
+  @@index([userId, source])
+}
+
+model Attachment {
+  courseId  String?
+  course    Course?  @relation(fields: [userId, courseId], references: [userId, id], onDelete: Cascade, onUpdate: NoAction)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, courseId])
+  @@index([userId, source])
+}
+
+model Folder {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model PersonalFile {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model Assignment {
+  relatedSubmission Submission[]
+  courseId          String?
+  course            Course?      @relation(fields: [userId, courseId], references: [userId, id], onDelete: Cascade, onUpdate: NoAction)
+  userId            String
+  user              User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                String
+  data              Json
+  source            String       @default("personal")
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, courseId])
+  @@index([userId, source])
+}
+
+model Submission {
+  assignmentId String?
+  assignment   Assignment? @relation(fields: [userId, assignmentId], references: [userId, id], onDelete: Cascade, onUpdate: NoAction)
+  courseId     String?
+  course       Course?     @relation(fields: [userId, courseId], references: [userId, id], onDelete: Cascade, onUpdate: NoAction)
+  userId       String
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id           String
+  data         Json
+  source       String      @default("personal")
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, assignmentId])
+  @@index([userId, courseId])
+  @@index([userId, source])
+}
+
+model Announcement {
+  courseId  String?
+  course    Course?  @relation(fields: [userId, courseId], references: [userId, id], onDelete: Cascade, onUpdate: NoAction)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, courseId])
+  @@index([userId, source])
+}
+
+model TimetableSession {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model Syllabus {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model SyllabusUnit {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model SyllabusTopic {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model StudyProgress {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model PersonalNote {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model Favourite {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model Reminder {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model Notification {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model SyncJob {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model SyncLog {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
+
+model AIConversation {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String
+  data      Json
+  source    String   @default("personal")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, source])
+}
