@@ -1,0 +1,309 @@
+.homepage {
+  background: #fff;
+  color: #132446;
+  min-height: 100vh;
+}
+.homepage nav,
+.homepage footer,
+.homepage nav div:not(.brand):not(.brand div),
+.start,
+.choices,
+.choices button,
+.sample > div,
+.homepage summary {
+  display: flex;
+  align-items: center;
+}
+.homepage nav,
+.homepage footer {
+  justify-content: space-between;
+  max-width: 1480px;
+  margin: auto;
+  padding: 20px 6vw;
+  font-weight: 600;
+}
+.homepage nav > div {
+  gap: 40px;
+}
+.homepage nav .outline-btn {
+  border-radius: 30px;
+  border-color: #c8d4ea;
+  padding: 10px 21px;
+}
+.homepage a:hover,
+.homepage nav > div button:hover {
+  color: #2553e9;
+}
+.landscape {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  background: #deefff;
+  height: clamp(570px, 47vw, 860px);
+  padding: clamp(74px, 6.7vw, 120px) 12px 0;
+}
+.landscape img {
+  z-index: -2;
+  object-fit: fill;
+  object-position: center bottom;
+}
+.landscape:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 33% 35% at 48% 34%,
+    #eef7ffed 10%,
+    #ecf5ff97 65%,
+    transparent
+  );
+  z-index: -1;
+}
+.landscape h1,
+.tour h2,
+#faq h2,
+.tour h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+}
+.landscape h1 {
+  font-size: clamp(54px, 5.6vw, 109px);
+  line-height: 1.1;
+  margin: 0;
+}
+.landscape i {
+  color: #224fdd;
+}
+.landscape p {
+  font-size: clamp(16px, 1.34vw, 22px);
+  max-width: 29em;
+  color: #344964;
+  margin: 18px auto 26px;
+  line-height: 1.55;
+}
+.start,
+.choices {
+  justify-content: center;
+  gap: 13px;
+}
+.start button {
+  border-radius: 30px;
+  padding: 14px 24px;
+  box-shadow: 0 3px 8px #172b5812;
+  font-size: 15px;
+}
+.tour,
+#faq {
+  max-width: 1150px;
+  margin: auto;
+  padding: 78px 5vw;
+  text-align: center;
+}
+.tour > small {
+  color: #2756e8;
+  letter-spacing: 2.3px;
+  font-weight: 700;
+  font-size: 11px;
+}
+.tour h2,
+#faq h2 {
+  font-size: clamp(36px, 3.6vw, 62px);
+  margin: 10px auto 38px;
+}
+.choices {
+  flex-wrap: wrap;
+}
+.choices button {
+  font-weight: 600;
+  gap: 10px;
+  border-radius: 25px;
+  padding: 12px 20px;
+  color: #495b78;
+  border: 1px solid #dde4ee;
+}
+.choices button[aria-pressed="true"] {
+  color: white;
+  background: #182e56;
+  border-color: transparent;
+}
+.tourbody {
+  padding: 5%;
+  border-radius: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  text-align: left;
+  gap: 6%;
+  background: #eef4ff;
+  margin: 28px auto 0;
+}
+.tour h3 {
+  font-size: 36px;
+  line-height: 1.1;
+}
+.tour p,
+#faq p {
+  font-size: 16px;
+}
+.tour .link {
+  font-size: 15px;
+}
+.sample {
+  border: 1px solid #dee6f5;
+  border-radius: 15px;
+  background: white;
+  padding: 24px;
+  box-shadow: 0 14px 40px #254b9712;
+}
+.sample small {
+  float: right;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+.sample > div {
+  padding: 18px 0;
+  gap: 15px;
+  border-bottom: 1px solid #edf1f7;
+  font-size: 13px;
+}
+.sample > div strong {
+  color: #2756e8;
+}
+.sample > div span {
+  margin-left: auto;
+  font-size: 12px;
+  color: #536782;
+  text-align: right;
+}
+#faq {
+  max-width: 920px;
+  padding-top: 10px;
+}
+.homepage details {
+  text-align: left;
+  border-bottom: 1px solid #dce5f1;
+}
+.homepage summary {
+  cursor: pointer;
+  justify-content: space-between;
+  font-weight: 600;
+  gap: 18px;
+  font-size: 17px;
+  padding: 22px 0;
+}
+.homepage details[open] svg {
+  transform: rotate(180deg);
+}
+.homepage footer {
+  border-top: 1px solid #e6eaf2;
+  padding-block: 34px;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+.homepage footer .brand {
+  margin-right: auto;
+  color: #132446;
+}
+@media (max-width: 1020px) {
+  .landscape {
+    height: 550px;
+    padding-top: 68px;
+  }
+  .landscape img {
+    object-fit: cover;
+  }
+  .landscape:before {
+    background: linear-gradient(
+      #deefffc9,
+      #eef6ffe6 32%,
+      #eef6ff77 50%,
+      transparent 70%
+    );
+  }
+}
+@media (max-width: 760px) {
+  .homepage nav {
+    padding: 14px 5%;
+  }
+  .homepage nav > div:not(.brand) {
+    display: none;
+  }
+  .homepage nav .outline-btn {
+    padding: 8px 14px;
+  }
+  .landscape {
+    height: 575px;
+    padding-top: 52px;
+  }
+  .landscape img {
+    height: 310px !important;
+    top: auto !important;
+    object-position: 68% bottom;
+    mask-image: linear-gradient(transparent, #000 32%);
+  }
+  .landscape:before {
+    background: linear-gradient(#f6faff, #deefff 40%, transparent 70%);
+  }
+  .landscape h1 {
+    font-size: clamp(44px, 11vw, 62px);
+    line-height: 1.02;
+  }
+  .landscape i {
+    display: block;
+  }
+  .landscape p {
+    max-width: 340px;
+    font-size: 16px;
+    margin: 18px auto 21px;
+  }
+  .start button {
+    padding: 12px 15px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .start {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .tour {
+    padding-block: 48px;
+  }
+  .tourbody {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 25px 15px;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .choices button {
+    padding: 11px 8px;
+    justify-content: center;
+    font-size: 13px;
+  }
+  .tour h3 {
+    font-size: 29px;
+  }
+  .sample {
+    padding: 14px;
+  }
+  .sample > div {
+    gap: 9px;
+    font-size: 12px;
+  }
+  .homepage footer .brand {
+    width: 100%;
+  }
+}
+@media (max-width: 355px) {
+  .start button svg {
+    display: none;
+  }
+  .landscape img {
+    height: 270px !important;
+  }
+}

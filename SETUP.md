@@ -31,7 +31,7 @@ For serverless runtime use Neon's pooled connection URL for DATABASE_URL. Supply
 ## 3. Google sign-in
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), create a project for the deployment. Enable Google Classroom API in APIs & Services → Library.
-2. In Google Auth Platform → Branding enter Semester, support and developer contacts, verified domains and your hosted privacy and terms URLs. Publish accessible policies with your institution's contact, retention and deletion details before public launch.
+2. In Google Auth Platform → Branding enter Semester, support and developer contacts, verified domains and your hosted privacy and terms URLs. The site serves /privacy and /terms. Review the policies and add your institution’s contact and retention details before public launch.
 3. Choose Internal only for an eligible Workspace organisation. Otherwise select External and add authorised test accounts under Audience → Test users. In Data Access add openid, email, profile and the five read-only scopes below. Complete Google's required verification for the chosen audience and scopes before public release. An institution may require its administrator to allow the app.
 4. Create a Web application client in Clients. Set the authorised origin to http://localhost:3000 for development. Register these two exact redirect URIs and their production equivalents on your HTTPS domain.
 

@@ -12,11 +12,15 @@ npx prisma generate
 npm run dev
 ```
 
-Visit [localhost:3000](http://localhost:3000) and select **Explore demo workspace**. This loads fictional example records for the requested NMIET profile in tab storage. Leaving the demo clears them. Never enter real student data in the demo.
+Visit [localhost:3000](http://localhost:3000) and select **Explore demo**. This loads fictional example records for the requested NMIET profile in tab storage. Leaving the demo clears them. Never enter real student data in the demo.
 
 Try adding an assignment with a checklist, marking it complete, adding a note in Academic Drive, finding it with Ctrl/Cmd + K and starring it. Try switching between dark and light mode and checking the calendar.
 
-## Real workspaces
+## Device planner
+
+On [Semester](https://semester-vyoma.vercel.app), **Start planning** opens a blank planner. Records persist in the current browser profile. Anyone using that profile can access them. Choose **Back to home** to leave the planner and **Open my planner** to return. In Settings, export your records before clearing your planner. Signing in with Google opens a separate cloud workspace and does not transfer device records.
+
+## Connected workspaces
 
 Follow [Setup](SETUP.md) to configure PostgreSQL, Google OAuth, Classroom and optional integrations. Credentials belong to the operator. Students never supply developer keys. Connected mode uses real Google APIs. The fixture workspace never starts a sync.
 

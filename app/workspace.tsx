@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { signIn, signOut } from "next-auth/react";
+import { Home } from "./home";
+import { signOut } from "next-auth/react";
 import {
   Layers,
   LayoutDashboard,
@@ -98,7 +99,7 @@ const percent = (a: Item[]) =>
 const key = (i: Item) => i.kind + ":" + i.id;
 export default function Workspace({ configured }: { configured: boolean }) {
   const [data, update] = useState<Data>({ rows: [] }),
-    [mode, modeSet] = useState("loading"),
+    [mode, modeSet] = useState(configured ? "loading" : "login"),
     [page, select] = useState(0),
     [dark, theme] = useState(false),
     [menu, toggle] = useState(false),
@@ -114,7 +115,10 @@ export default function Workspace({ configured }: { configured: boolean }) {
     [sort, order] = useState("Newest"),
     [month, shift] = useState(0),
     [recent, visit] = useState<string[]>([]);
+  const [saved, setSaved] = useState(false);
   const demo = mode === "demo",
+    device = mode === "device",
+    offline = device || demo,
     rows = data.rows,
     of = (kind: Kind) => rows.filter((i) => i.kind === kind),
     profile = of("academicProfile")[0];
@@ -154,6 +158,15 @@ export default function Workspace({ configured }: { configured: boolean }) {
     async function load() {
       tick(new Date());
       theme(localStorage.theme === "dark");
+      setSaved(!!localStorage.getItem("semester.planner"));
+      if (
+        sessionStorage.getItem("semester.active") &&
+        localStorage.getItem("semester.planner")
+      ) {
+        update({ rows: JSON.parse(localStorage.getItem("semester.planner")!) });
+        modeSet("device");
+        return;
+      }
       if (sessionStorage.demo) {
         update({ rows: JSON.parse(sessionStorage.demo) });
         modeSet("demo");
@@ -201,11 +214,14 @@ export default function Workspace({ configured }: { configured: boolean }) {
     };
   }, [configured]);
   function local(next: Item[]) {
-    sessionStorage.setItem("demo", JSON.stringify(next));
+    if (device) {
+      localStorage.setItem("semester.planner", JSON.stringify(next));
+      sessionStorage.setItem("semester.active", "yes");
+    } else sessionStorage.setItem("demo", JSON.stringify(next));
     update({ rows: next });
   }
   async function commit(i: Item, file?: FormData) {
-    if (demo)
+    if (offline)
       local([
         { ...i, created: i.created || now.toISOString() },
         ...rows.filter((x) => key(x) !== key(i)),
@@ -248,8 +264,9 @@ export default function Workspace({ configured }: { configured: boolean }) {
     visit([key(i), ...recent.filter((id) => id !== key(i))].slice(0, 12));
   }
   function leave() {
-    if (demo) {
+    if (offline) {
       sessionStorage.removeItem("demo");
+      sessionStorage.removeItem("semester.active");
       location.reload();
     } else void signOut({ callbackUrl: "/" });
   }
@@ -265,7 +282,7 @@ export default function Workspace({ configured }: { configured: boolean }) {
     )
       return;
     void run(async () => {
-      if (demo) local(rows.filter((r) => r.kind !== kind || r.id !== id));
+      if (offline) local(rows.filter((r) => r.kind !== kind || r.id !== id));
       else {
         await request("workspace", "DELETE", { kind, id });
         if (kind === "account") {
@@ -302,7 +319,11 @@ export default function Workspace({ configured }: { configured: boolean }) {
             or delete your workspace in Settings. Export includes metadata.
             Download file contents separately.
           </p>
-          <p>Demo data stays in this tab. Leave demo to clear it.</p>
+          <p>
+            Device planners are stored in this browser until cleared and are
+            visible to anyone using this browser profile. Demo data stays in
+            this tab. Leave demo to clear it.
+          </p>
         </>
       ) : (
         <p>
@@ -327,58 +348,32 @@ export default function Workspace({ configured }: { configured: boolean }) {
     );
   if (mode === "login")
     return (
-      <main className="login">
-        <section>
-          <Brand />
-          <article>
-            <h1>Welcome to Semester</h1>
-            <p>
-              Keep your classes, deadlines and study materials together in one
-              private workspace.
-            </p>
-            <Button disabled={!configured} onClick={() => signIn("google")}>
-              <svg viewBox="0 0 24 24" aria-hidden>
-                <circle cx="12" cy="12" r="12" fill="white" />
-                <path
-                  d="M18 8a7 7 0 1 0 1 4h-7"
-                  stroke="#2252df"
-                  strokeWidth="3"
-                  fill="none"
-                />
-              </svg>
-              Continue with Google
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => {
-                local(sample());
-                modeSet("demo");
-                show("");
-                report("");
-              }}
-            >
-              Explore demo workspace <ArrowRight />
-            </Button>
-            <small>
-              {configured
-                ? "Sign-in uses your Google profile. Classroom access is optional and requested separately."
-                : "Google sign-in needs administrator setup. Try the interactive NMIET example in this tab."}
-            </small>
-            {alerts}
-          </article>
-          <footer>
-            {["Privacy policy", "Terms of service"].map((s) => (
-              <button key={s} onClick={() => show(s)}>
-                {s}
-              </button>
-            ))}
-          </footer>
-        </section>
-        <aside>
-          <Campus />
-        </aside>
-        {modal && modal !== "Search" && legal}
-      </main>
+      <>
+        <Home
+          configured={configured}
+          saved={saved}
+          brand={<Brand />}
+          open={(example, page = 0) => {
+            go(page);
+            if (example) {
+              local(sample());
+              modeSet("demo");
+              return;
+            }
+            const stored = localStorage.getItem("semester.planner");
+            const previous: Item[] = stored ? JSON.parse(stored) : [];
+            update({ rows: previous });
+            modeSet("device");
+            sessionStorage.setItem("semester.active", "yes");
+            if (!previous.some((i) => i.kind === "academicProfile")) {
+              pick({ id: "profile", kind: "academicProfile", title: "" });
+              show("edit");
+            }
+          }}
+        />
+        {["Privacy policy", "Terms of service"].includes(modal) && legal}
+        {alerts}
+      </>
     );
   const courses = of("course"),
     tasks = of("assignment").sort(byDue),
@@ -580,7 +575,9 @@ export default function Workspace({ configured }: { configured: boolean }) {
       <small>
         {demo
           ? "Uploads are disabled in demo."
-          : "Private uploads need administrator setup."}
+          : device
+            ? "Device planners support notes and links."
+            : "Private uploads need administrator setup."}
       </small>
     );
   }
@@ -955,7 +952,9 @@ export default function Workspace({ configured }: { configured: boolean }) {
                   <p>
                     {demo
                       ? "Classroom is disabled in this local example."
-                      : "Classroom needs administrator configuration."}
+                      : device
+                        ? "This planner stays in your browser. Classroom requires a Google account and a connected workspace."
+                        : "Classroom needs administrator configuration."}
                   </p>
                 )}
                 <p>
@@ -1177,9 +1176,26 @@ export default function Workspace({ configured }: { configured: boolean }) {
                     Export records
                   </Button>
                   <Button variant="outline" onClick={leave}>
-                    {demo ? "Leave demo" : "Sign out"}
+                    {demo ? "Leave demo" : device ? "Back to home" : "Sign out"}
                   </Button>
-                  {!demo && (
+                  {device && (
+                    <button
+                      className="red"
+                      onClick={() => {
+                        if (
+                          confirm(
+                            "Permanently remove this planner from this browser?",
+                          )
+                        ) {
+                          localStorage.removeItem("semester.planner");
+                          leave();
+                        }
+                      }}
+                    >
+                      Clear device planner
+                    </button>
+                  )}
+                  {!offline && (
                     <button className="red" onClick={() => erase("account")}>
                       Delete account
                     </button>
@@ -1282,7 +1298,7 @@ export default function Workspace({ configured }: { configured: boolean }) {
             onClick={() =>
               star
                 ? run(async () => {
-                    if (demo) local(rows.filter((r) => r !== star));
+                    if (offline) local(rows.filter((r) => r !== star));
                     else {
                       await request("workspace", "DELETE", star);
                       update(await request("workspace"));
@@ -1416,7 +1432,7 @@ export default function Workspace({ configured }: { configured: boolean }) {
         })}
         <button className="leave" onClick={leave}>
           <LogOut />
-          {demo ? "Leave demo" : "Sign out"}
+          {demo ? "Leave demo" : device ? "Back to home" : "Sign out"}
         </button>
       </aside>
       <div className="body">
@@ -1440,7 +1456,7 @@ export default function Workspace({ configured }: { configured: boolean }) {
             <span>Search workspace</span>
             <kbd>Ctrl K</kbd>
           </button>
-          {demo ? <em>Demo</em> : connection}
+          {demo ? <em>Demo</em> : device ? <em>Device</em> : connection}
           {themeButton}
           <button
             aria-label="Notifications"
