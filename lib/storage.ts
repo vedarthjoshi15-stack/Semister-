@@ -1,3 +1,4 @@
+import { put, get, del } from "@vercel/blob";
 import {
   S3Client,
   GetObjectCommand,
@@ -8,15 +9,16 @@ import { db } from "./db";
 import { owned, type Item } from "./model";
 import { Problem } from "./auth";
 const env = process.env;
-export const storage = !!(
+const s3 = !!(
   env.STORAGE_ACCESS_KEY &&
   env.STORAGE_BUCKET &&
   env.STORAGE_SECRET_KEY &&
   env.STORAGE_ENDPOINT
 );
+const blob = !s3 && !!(env.BLOB_READ_WRITE_TOKEN || env.BLOB_STORE_ID);
+export const storage = s3 || blob;
 function client() {
-  if (!storage)
-    throw new Problem("Private storage requires administrator setup");
+  if (!s3) throw new Problem("Private storage requires administrator setup");
   return new S3Client({
     endpoint: env.STORAGE_ENDPOINT,
     region: "auto",
@@ -37,17 +39,38 @@ export async function upload(
   Body: Buffer,
   ContentType: string,
 ) {
+  if (blob) {
+    await put(params(user, id).Key, Body, {
+      access: "private",
+      contentType: ContentType,
+      addRandomSuffix: false,
+    });
+    return;
+  }
   await client().send(
     new PutObjectCommand({ ...params(user, id), Body, ContentType }),
   );
 }
 export async function remove(user: string, id: string) {
+  if (blob) return del(params(user, id).Key);
   await client().send(new DeleteObjectCommand(params(user, id)));
 }
 export async function read(user: string, id: string) {
   const f = await db.personalFile.findUnique({ where: owned(user, id) });
   if (!f) throw new Problem("File unavailable", 404);
   const file = f.data as Item;
+  if (blob) {
+    const result = await get(params(user, id).Key, {
+      access: "private",
+      useCache: false,
+    });
+    if (!result || result.statusCode !== 200)
+      throw new Problem("File unavailable", 404);
+    return {
+      file,
+      bytes: Buffer.from(await new Response(result.stream).arrayBuffer()),
+    };
+  }
   const r = await client().send(new GetObjectCommand(params(user, id)));
   return { file, bytes: Buffer.from(await r.Body!.transformToByteArray()) };
 }

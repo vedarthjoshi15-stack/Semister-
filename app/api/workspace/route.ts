@@ -1,3 +1,4 @@
+import { aiAvailable } from "@/lib/ai-config";
 import { protect, Problem } from "@/lib/auth";
 import { db, writePersonal, table, list } from "@/lib/db";
 import { storage, remove } from "@/lib/storage";
@@ -29,7 +30,7 @@ export const GET = protect(async (_, userId) => {
       status: c?.status,
       archived: c?.archived,
       storage,
-      ai: !!(process.env.GEMINI_API_KEY && process.env.GEMINI_MODEL),
+      ai: aiAvailable,
       classroom: !!process.env.GOOGLE_TOKEN_ENCRYPTION_KEY,
     },
     { headers: { "Cache-Control": "private, no-store" } },

@@ -393,7 +393,7 @@ export function Tutor({ files }: { files: Item[] }) {
           ))}
           <label>
             <input type="checkbox" name="consent" /> Send the selected files to
-            Gemini for this request
+            Gemini for this request (may pass through Vercel AI Gateway)
           </label>
         </>
       )}

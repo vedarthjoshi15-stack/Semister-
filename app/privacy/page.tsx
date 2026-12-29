@@ -33,9 +33,10 @@ export default function Privacy() {
       <h2>Files and AI</h2>
       <p>
         Where enabled, uploads are stored privately. Study questions go to
-        Google Gemini when you submit them. Documents are shared only when you
-        select private uploads and explicitly agree to send them. Classroom
-        resources are not automatically sent to Gemini.
+        Google Gemini, directly or through Vercel AI Gateway, when you submit
+        them. Documents are shared only when you select private uploads and
+        explicitly agree to send them. Classroom resources are not automatically
+        sent to Gemini.
       </p>
       <h2>Your choices</h2>
       <p>

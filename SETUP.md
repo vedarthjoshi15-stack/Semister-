@@ -76,3 +76,9 @@ For development use `npm run dev` instead of starting a production build. Open h
 Import the GitHub repository into Vercel as Next.js using Node 24, production branch main and the default build command. Add environment values in project settings with the canonical production AUTH_URL and matching redirect URIs. Run migrations separately with the direct URL before routing traffic. Register a random CRON_SECRET for scheduled reads. The checked-in schedule calls /api/cron daily at 03:00 UTC with a bearer token. On plans supporting frequent runs change the schedule to `*/15 * * * *` for 15-minute updates or remove the cron entry and use a trusted external scheduler. See [schedule limits](https://vercel.com/docs/cron-jobs/usage-and-pricing) and [job authentication](https://vercel.com/docs/cron-jobs/manage-cron-jobs).
 
 After deployment use test accounts in different courses. Check consent, denial, initial and repeated sync, grade isolation, archive selection, revocation, reconnection and deletion. Verify one private file upload, preview, download and deletion. Confirm a second user receives 404. Test a selected Gemini document with and without consent, then check cron invocation history and successful timestamps. Do not use real student data for smoke tests.
+
+## Vercel integrations
+
+Connect a private Vercel Blob store to production for Academic Drive. The app uses BLOB_READ_WRITE_TOKEN or BLOB_STORE_ID when the S3 settings are absent. Existing S3 settings take precedence. Switching stores does not migrate existing uploads.
+
+For Gemini, a direct key and model take precedence. To use Gemini 3.1 Flash Lite through Vercel AI Gateway, verify account access and billing first, then set ENABLE_GEMINI_GATEWAY=true on Vercel with OIDC or provide AI_GATEWAY_API_KEY. Redeploy after changing production settings.
