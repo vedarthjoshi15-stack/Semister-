@@ -14,6 +14,19 @@ export const scopes = [
   "announcements",
   "topics",
 ].map((s) => "https://www.googleapis.com/auth/classroom." + s + ".readonly");
+export function hasClassroomScopes(value: string = "") {
+  const granted = new Set(value.split(/\s+/));
+  // Google may return the student-submissions alias for coursework.me.
+  if (
+    granted.has(
+      "https://www.googleapis.com/auth/classroom.student-submissions.me.readonly",
+    )
+  )
+    granted.add(
+      "https://www.googleapis.com/auth/classroom.coursework.me.readonly",
+    );
+  return scopes.every((scope) => granted.has(scope));
+}
 export const callback = () =>
   new URL("/api/classroom/callback", env.AUTH_URL).href;
 function key() {

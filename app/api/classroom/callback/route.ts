@@ -1,5 +1,11 @@
 import { protect, Problem } from "@/lib/auth";
-import { api, callback, exchange, scopes, seal } from "@/lib/google";
+import {
+  api,
+  callback,
+  exchange,
+  hasClassroomScopes,
+  seal,
+} from "@/lib/google";
 import { db } from "@/lib/db";
 import { sync } from "@/lib/sync";
 export const maxDuration = 300;
@@ -29,10 +35,7 @@ export const GET = protect(async (r, userId) => {
       redirect_uri: callback(),
       grant_type: "authorization_code",
     });
-    if (
-      !t.refresh_token ||
-      !scopes.every((s) => t.scope.split(" ").includes(s))
-    )
+    if (!t.refresh_token || !hasClassroomScopes(t.scope))
       throw new Problem("Missing permission");
     const profile = await api(
       "https://openidconnect.googleapis.com/v1/userinfo",
