@@ -5,7 +5,7 @@
 }
 .homepage nav,
 .homepage footer,
-.homepage nav div:not(.brand):not(.brand div),
+.homepage nav > div,
 .start,
 .choices,
 .choices button,
@@ -23,7 +23,7 @@
   font-weight: 600;
 }
 .homepage nav > div {
-  gap: 40px;
+  gap: clamp(16px, 3vw, 40px);
 }
 .homepage nav .outline-btn {
   border-radius: 30px;
@@ -227,7 +227,7 @@
   .homepage nav {
     padding: 14px 5%;
   }
-  .homepage nav > div:not(.brand) {
+  .homepage nav > div {
     display: none;
   }
   .homepage nav .outline-btn {

@@ -42,3 +42,11 @@ See [Architecture](ARCHITECTURE.md), [API](API.md), [Security](SECURITY.md) and 
 One active academic profile per account. Subjects and unit labels group personal content. Renaming a label does not move existing files. Folder categories are virtual. Recent items last for the current page. Search runs over the current user's loaded snapshot. File preview and download cover private PDF, PNG and JPEG uploads. Drive links open with Google's own permissions. Faculty search uses entered metadata. There is no roster lookup.
 
 No OCR, external calendar write-back, push notifications, offline replication, Redis, analytics suite, vector index or persistent AI history. Gemini can use selected personal uploads. It cannot read a protected Google link. Before an institutional rollout, validate live services and policies, harden file processing and rate limiting, and load-test sync against expected enrollment.
+
+## Install Semester
+
+Open https://semester-vyoma.vercel.app in a regular browser and select Install app on the homepage or in Settings. For iOS, use Safari’s Share menu and Add to Home Screen. After the first successful online visit, the public app shell, document index and device planner can open offline. Google sign-in, Classroom, cloud files and external PDFs require a connection. The service worker excludes API routes. Bump the cache version in public/sw.js when releasing new shell assets.
+
+## NMIET library
+
+Visit https://semester-vyoma.vercel.app/nmiet or open NMIET documents in Academic Drive. The department selector changes the shareable URL fragment. Export links saves a text file of matching official PDF addresses. Use the PDF viewer to save the actual files. This is a curated index of public documents at https://www.nmiet.edu.in/academics/download/ and has no access to internal institute systems. Review lib/nmiet.json against that page when syllabi change and update tests/nmiet.test.ts when adding documents.

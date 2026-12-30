@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { InstallButton } from "./pwa";
 import { useState } from "react";
 import Image from "next/image";
 import {
@@ -90,6 +92,7 @@ export function Home({
         <div>
           <a href="#features">Features</a>
           <button onClick={() => open(true)}>Live demo</button>
+          <Link href="/nmiet">NMIET</Link>
           <a href="#faq">FAQ</a>
         </div>
         <Button onClick={account} variant="outline">
@@ -118,6 +121,12 @@ export function Home({
           </div>
         </div>
       </section>
+      <div className="quick-access">
+        <Link href="/nmiet" className="link">
+          <BookOpen /> NMIET documents
+        </Link>
+        <InstallButton />
+      </div>
       <section id="features" className="tour">
         <small>THE STUDENT TOOLKIT</small>
         <h2>From the first lecture to finals</h2>

@@ -1,0 +1,224 @@
+{
+  "first": {
+    "name": "First Year Engineering",
+    "docs": [
+      {
+        "name": "First year B.Tech \u00b7 All branches",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/12/FE-Curriculum-16.09.26.pdf"
+      }
+    ]
+  },
+  "entc": {
+    "name": "Electronics & Telecommunication Engineering",
+    "docs": [
+      {
+        "name": "Second year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/09/Revised_Revised_Final-Syllabus-SY-Complete_29-Sept-2026.pdf"
+      },
+      {
+        "name": "Third year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/01/Final-T-Y-Structure-Syllabus-02-Jan.pdf"
+      },
+      {
+        "name": "Final year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/01/B.Tech_.-Structure-2-Jan-2026.pdf"
+      }
+    ]
+  },
+  "ece": {
+    "name": "Electronics & Computer Engineering",
+    "docs": [
+      {
+        "name": "Second year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/ECE_Second-Year.pdf"
+      },
+      {
+        "name": "Third year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/ECE_Third-Year.pdf"
+      },
+      {
+        "name": "Final year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/ECE_Final-Year.pdf"
+      }
+    ]
+  },
+  "cse": {
+    "name": "Computer Science & Engineering",
+    "docs": [
+      {
+        "name": "Second year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/07/S.Y.-B-Tech-CSE-Syllabus-Final-2712-2.pdf"
+      },
+      {
+        "name": "Third year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/T.Y.-B-Tech-CSE-Structure-271225-1.pdf"
+      },
+      {
+        "name": "Final year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/B-Tech-CSE-Structure-271225-1.pdf"
+      }
+    ]
+  },
+  "comp": {
+    "name": "Computer Engineering",
+    "docs": [
+      {
+        "name": "Second year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/08/Curriculum-S.-Y.-B.Tech_.-Computer-Engg-merged-17-8-26.pdf"
+      },
+      {
+        "name": "Third year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/03/Curriculum-Structure-T.Y.B.Tech_.-Computer-Engg.pdf"
+      },
+      {
+        "name": "Final year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/03/Curriculum-Structure-B.Tech_.-Computer-Engg.pdf"
+      }
+    ]
+  },
+  "it": {
+    "name": "Information Technology",
+    "docs": [
+      {
+        "name": "Second year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/07/SEIT_Final-Draft-2.pdf"
+      },
+      {
+        "name": "Third year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/01/TY.-B.Tech_.-Curriculum-Structure-IT.pdf"
+      },
+      {
+        "name": "Final year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/01/Fourth-Year-B.Tech_.-Curriculum-Structure-IT.pdf"
+      }
+    ]
+  },
+  "cse-ai": {
+    "name": "Computer Science & Engineering (AI)",
+    "docs": [
+      {
+        "name": "Second year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/09/S.Y.-B.TECH-Curriculum-Structure_CSEAI_1_8_2026.pdf"
+      },
+      {
+        "name": "Third year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/01/T.Y.-B.TECH_29_12_2025.pdf"
+      },
+      {
+        "name": "Final year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/01/Forth-Year-B.TECH_29_12_2025.pdf"
+      }
+    ]
+  },
+  "mech": {
+    "name": "Mechanical Engineering",
+    "docs": [
+      {
+        "name": "Second year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/09/updated-v2-Structure-And-Syllabus_S.Y.B.TECH_._Mechanical-Engg.pdf"
+      },
+      {
+        "name": "Third year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/01/Third.Year_.B.TECH_._Mechanical-Engg_Final.pdf"
+      },
+      {
+        "name": "Final year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/01/Forth.Year_.B.TECH_._Mechanical-Engg_Final.pdf"
+      }
+    ]
+  },
+  "aids": {
+    "name": "Artificial Intelligence & Data Science",
+    "docs": [
+      {
+        "name": "Second year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/09/SY-B.TECH_.-AIDS_17_07_2026.pdf"
+      },
+      {
+        "name": "Third year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/02/Curriculum-Structure-T.Y.B.Tech_.-AIDS.pdf"
+      },
+      {
+        "name": "Final year B.Tech",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/02/Curriculum-Structure-B.Tech_.-AIDS.pdf"
+      }
+    ]
+  },
+  "mtech-comp": {
+    "name": "M.Tech Computer Engineering",
+    "docs": [
+      {
+        "name": "Computer Engineering",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/Mtech-Computer-Engg-Curriculum.pdf"
+      }
+    ]
+  },
+  "mtech-iot": {
+    "name": "M.Tech IoT & Sensor Systems",
+    "docs": [
+      {
+        "name": "IoT & Sensor Systems",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/M.Tech_.E-and-TC_IOTand-Sensor-Systems_Syllabus_2026-27.pdf"
+      }
+    ]
+  },
+  "bca": {
+    "name": "BCA",
+    "docs": [
+      {
+        "name": "First year BCA",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/03/BCA_FY_syllabus_20-2-2026.pdf"
+      }
+    ]
+  },
+  "mca": {
+    "name": "MCA",
+    "docs": [
+      {
+        "name": "MCA syllabus",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/03/MCA_syllabus_final_20-02-2026.pdf"
+      }
+    ]
+  },
+  "mba": {
+    "name": "MBA",
+    "docs": [
+      {
+        "name": "Semesters I & II \u00b7 2025\u201327",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/Without-Sign-NMIET-MBA-SEM-I-II-Syllabus-copy-01-11-2025-Updated.pdf"
+      },
+      {
+        "name": "Artificial Intelligence \u00b7 Sem III\u2013IV",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/BA-syllabus-sructure-final.pdf"
+      },
+      {
+        "name": "Business Analytics \u00b7 Sem III\u2013IV",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/03/business-analytics-sem-III-IV-2025-27.pdf"
+      },
+      {
+        "name": "Digital Marketing \u00b7 Sem III\u2013IV",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/Digital-Marketing-syllabus-sructure.pdf"
+      },
+      {
+        "name": "Entrepreneurship Development \u00b7 Sem III\u2013IV",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/Entrepreneurship-Development.pdf"
+      },
+      {
+        "name": "Financial Management \u00b7 Sem III\u2013IV",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/FM-NMIET-UPdated-final.pdf"
+      },
+      {
+        "name": "Human Resource Management \u00b7 Sem III\u2013IV",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/Human-Resource-Management.pdf"
+      },
+      {
+        "name": "International Business \u00b7 Sem III\u2013IV",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/IB-final.pdf"
+      },
+      {
+        "name": "Marketing Management  \u00b7 Sem III\u2013IV",
+        "url": "https://www.nmiet.edu.in/wp-content/uploads/2026/05/MARKETING-FINAL-latest-3rd-and-4th-syllabus-final-1-1.pdf"
+      }
+    ]
+  }
+}

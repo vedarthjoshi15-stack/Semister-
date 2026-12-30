@@ -652,3 +652,170 @@ progress::-moz-progress-bar {
 .policies h2 {
   margin: 28px 0 12px;
 }
+
+.quick-access {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 52px);
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  background: #f7faff;
+  padding: 8px;
+}
+.quick-access .link,
+.install-semester,
+.library .link {
+  min-height: 44px;
+}
+.library {
+  width: min(860px, 93%);
+  margin: auto;
+  padding: 20px 0 64px;
+  overflow-wrap: anywhere;
+}
+.library-title {
+  padding: clamp(20px, 5vw, 42px);
+  background: linear-gradient(115deg, #e2ecff, #eef7ff);
+  border-radius: 20px;
+  margin: 14px 0 18px;
+}
+.library-title small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #234ac8;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.library-title h1 {
+  font:
+    500 clamp(31px, 5vw, 52px)/1.07 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 14px 0;
+}
+.library-title p {
+  max-width: 56ch;
+}
+.library-title a {
+  color: #224ec7;
+  text-decoration: underline;
+}
+.library .actions {
+  margin: 12px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.library .actions strong {
+  margin-right: auto;
+}
+.library .panel {
+  margin-bottom: 14px;
+}
+.library .panel h2 {
+  margin-bottom: 12px;
+}
+.library [role="status"]:not(:empty) {
+  padding: 0 0 14px;
+  color: var(--accent);
+}
+.document-row,
+.document-row a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.document-row {
+  border-top: 1px solid var(--line);
+  padding: 5px 0;
+}
+.document-row a {
+  flex: 1;
+  min-height: 46px;
+  font-weight: 500;
+}
+.document-row svg {
+  flex: none;
+  color: var(--accent);
+}
+.document-row button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--tint);
+}
+.library .link:disabled {
+  opacity: 0.45;
+}
+dialog p {
+  margin-block: 13px;
+}
+@media (max-width: 760px) {
+  input:not([type="checkbox"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  .body main,
+  .sidebar,
+  .library,
+  .homepage footer {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  .sidebar {
+    overflow-y: auto;
+    max-height: 100dvh;
+  }
+  .app header button,
+  .app .actions button,
+  .app .actions .link,
+  .app .tabs button,
+  .app .sidebar button,
+  .close {
+    min-height: 44px;
+  }
+  .app header button,
+  .close {
+    min-width: 40px;
+  }
+  .app header {
+    gap: 6px;
+  }
+  .app header strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .homepage nav .outline-btn {
+    font-size: 13px;
+    min-height: 44px;
+  }
+  .homepage nav .outline-btn svg {
+    display: none;
+  }
+  .homepage nav .brand {
+    font-size: 19px;
+    gap: 6px;
+  }
+  .library .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .library .actions {
+    gap: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .homepage nav .brand span {
+    display: none;
+  }
+  .quick-access .link {
+    font-size: 12px;
+  }
+  .app header {
+    gap: 2px;
+  }
+}

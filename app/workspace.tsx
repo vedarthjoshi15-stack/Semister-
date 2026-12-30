@@ -1,5 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { InstallButton } from "./pwa";
+import { departmentId } from "@/lib/nmiet";
 import { Home } from "./home";
 import { signOut } from "next-auth/react";
 import {
@@ -678,6 +681,15 @@ export default function Workspace({ configured }: { configured: boolean }) {
           {create("folder", "New folder", defaults)}
           {create("course", "Subject")}
           {upload()}
+          <Link
+            className="link"
+            href={
+              "/nmiet#" + departmentId(profile?.department, profile?.semester)
+            }
+          >
+            <BookOpen />
+            NMIET documents
+          </Link>
         </div>
         <section className="panel">
           <small>
@@ -1175,6 +1187,7 @@ export default function Workspace({ configured }: { configured: boolean }) {
                   >
                     Export records
                   </Button>
+                  <InstallButton />
                   <Button variant="outline" onClick={leave}>
                     {demo ? "Leave demo" : device ? "Back to home" : "Sign out"}
                   </Button>

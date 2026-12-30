@@ -1,3 +1,4 @@
+import { programmes } from "@/lib/nmiet";
 import { useRef, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { days } from "@/lib/demo";
@@ -287,6 +288,14 @@ export function Editor({
           />
         </label>
       )}
+      <datalist id="college">
+        <option value="NMIET" />
+      </datalist>
+      <datalist id="department">
+        {programmes.map(([id, p]) => (
+          <option key={id} value={p.name} />
+        ))}
+      </datalist>
       <datalist id="subject">
         {rows
           .filter((r) => r.kind === "course")
