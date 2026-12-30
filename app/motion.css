@@ -30,7 +30,6 @@ button,
 a {
   transition:
     color 0.2s,
-    transform 0.2s,
     background 0.2s,
     box-shadow 0.2s;
 }
@@ -38,12 +37,6 @@ button:focus-visible,
 a:focus-visible {
   outline: 3px solid #a996ff;
   outline-offset: 3px;
-}
-.primary:hover,
-.outline-btn:hover,
-.choices button:hover,
-.brand:hover span {
-  transform: translateY(-2px);
 }
 .homepage .launch {
   display: grid;
@@ -75,22 +68,33 @@ a:focus-visible {
 .launch > div {
   grid-column: 1;
   grid-row: 1;
-  animation: enter 0.7s both;
+}
+@font-face {
+  font-family: "Playwrite NZ Guides";
+  src: url("/fonts/PlaywriteNZGuides-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.launch h1,
+.app .welcome h1 {
+  font-family: "Playwrite NZ Guides", cursive;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: normal;
+  line-height: 1.7;
 }
 .launch h1 {
-  font:
-    600 clamp(44px, 5.8vw, 88px)/1.04 "Segoe UI",
-    Arial,
-    sans-serif;
-  letter-spacing: -0.069em;
-  margin: 20px 0;
+  font-size: clamp(34px, 4.5vw, 68px);
+  margin: 18px 0;
 }
 .launch i {
-  font:
-    italic 1.08em/1 Georgia,
-    serif;
+  font: inherit;
   color: #91f4d8;
-  letter-spacing: -0.058em;
+}
+.app .welcome h1 {
+  font-size: clamp(22px, 2.05vw, 34px);
+  margin: 14px 0;
 }
 .launch p {
   color: #d4d1ee;
@@ -137,74 +141,32 @@ a:focus-visible {
   border-radius: 100%;
   box-shadow: 0 0 0 5px #82f2ce20;
 }
-.orbit {
+.launch .campus {
   grid-column: 2;
   grid-row: 1;
   width: 100%;
-  overflow: visible;
   filter: drop-shadow(0 22px 25px #10094440);
-  animation: enter 0.8s both;
 }
-@keyframes enter {
+@media (prefers-reduced-motion: no-preference) {
+  .launch .campus,
+  .welcome .campus {
+    transform-origin: center bottom;
+    animation: campus-pop 580ms cubic-bezier(0.22, 0.9, 0.35, 1) both;
+  }
+}
+@keyframes campus-pop {
   from {
     opacity: 0;
-    transform: translateY(13px);
+    transform: translateY(12px) scale(0.86);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.018);
   }
   to {
     opacity: 1;
     transform: none;
   }
-}
-@keyframes bob {
-  to {
-    transform: translateY(-13px);
-  }
-}
-@keyframes flight {
-  50% {
-    transform: translate(16px, -18px) rotate(3deg);
-  }
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes glow {
-  to {
-    opacity: 0.34;
-  }
-}
-@keyframes drift {
-  to {
-    stroke-dashoffset: -130;
-  }
-}
-.orbit .levitate,
-.orbit .float-clock,
-.orbit .sheet {
-  animation: bob 3s ease-in-out infinite alternate;
-}
-.orbit .float-clock {
-  animation-delay: -2s;
-  animation-duration: 4s;
-}
-.orbit .sheet {
-  animation-delay: -1s;
-  animation-duration: 2.6s;
-}
-.orbit .minute {
-  transform-origin: 448px 109px;
-  animation: spin 15s linear infinite;
-}
-.orbit .dash {
-  animation: drift 12s linear infinite;
-}
-.orbit .twinkle {
-  animation: glow 1.8s infinite alternate;
-}
-.orbit .glide {
-  animation: flight 5s ease-in-out infinite;
 }
 .homepage .quick-access {
   background: #f6f4ff;
@@ -212,7 +174,6 @@ a:focus-visible {
 }
 .homepage .tourbody {
   background: linear-gradient(125deg, #f2efff, #e7f9fa);
-  animation: enter 0.4s both;
 }
 .homepage .choices button[aria-pressed="true"] {
   background: #5240bf;
@@ -240,12 +201,6 @@ a:focus-visible {
 .app .welcome small {
   color: #acefdf;
 }
-.welcome .campus g:first-of-type {
-  animation: bob 5s ease-in-out infinite alternate;
-}
-.app .body main {
-  animation: enter 0.32s both;
-}
 .app .panel,
 .support .panel {
   border-radius: 18px;
@@ -262,9 +217,6 @@ a:focus-visible {
   background: #5742c6;
   color: white;
   box-shadow: 0 5px 15px #5843d426;
-}
-.app .sidebar button:hover:not(.active) {
-  transform: translateX(3px);
 }
 .app header {
   position: sticky;
@@ -391,7 +343,7 @@ dialog:has(.importer) {
     text-align: center;
   }
   .launch h1 {
-    font-size: clamp(39px, 10.7vw, 62px);
+    font-size: clamp(26px, 8.8vw, 50px);
     margin: 15px auto;
   }
   .launch p {
@@ -402,11 +354,11 @@ dialog:has(.importer) {
     justify-content: center;
     gap: 8px;
   }
-  .orbit {
+  .launch .campus {
     grid-column: 1;
     grid-row: 2;
     width: min(90%, 365px);
-    margin: 8px auto 0;
+    margin: 20px auto 0;
   }
   .app .welcome {
     padding: 24px;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { InstallButton } from "./pwa";
 import { useState } from "react";
-import { Orbit } from "./orbit";
+import { Campus } from "./campus";
 import {
   ArrowRight,
   CalendarDays,
@@ -100,7 +100,7 @@ export function Home({
         </Button>
       </nav>
       <section className="launch" id="home">
-        <Orbit />
+        <Campus />
         <div>
           <small className="eyebrow">
             <span /> THE STUDENT WORKSPACE
