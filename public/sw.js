@@ -1,6 +1,6 @@
 // Only public shells and immutable assets. Account data always uses the network.
 const prefix = "semester-public-";
-const version = prefix + "5";
+const version = prefix + "6";
 const pages = ["/", "/nmiet"];
 const assets = [
   "/mark.svg",

@@ -31,15 +31,25 @@ export function StudentHelp() {
           Connect Semester to ChatGPT to troubleshoot a sync issue, find a
           public NMIET syllabus or check a timetable for clashes.
         </p>
+        <a className="link" href="/semester.zip" download>
+          Download Semester plugin (.zip)
+        </a>
+        <p>
+          In ChatGPT Plugins, choose <strong>+ → Add custom MCP server</strong>,
+          then <strong>Upload plugin archive</strong>. Select the ZIP without
+          extracting it. Review the three tools before connecting.
+        </p>
+        <h3>Manual setup</h3>
         <ol>
-          <li>Copy the server address below.</li>
+          <li>Name the server Semester and paste the URL below.</li>
           <li>
-            In ChatGPT Plugins, select + and Add custom MCP server, if
-            available.
+            Under <strong>Authentication</strong> on the left, change OAuth to
+            <strong> No authentication</strong> (None). Leave advanced OAuth
+            settings closed. You don’t need a client ID or secret.
           </li>
           <li>
-            Name it Semester, paste the URL and choose no authentication. Review
-            the three tools and connect.
+            Read the warning. If you agree, check the box and select
+            <strong> Create as a plugin</strong>.
           </li>
         </ol>
         <button
