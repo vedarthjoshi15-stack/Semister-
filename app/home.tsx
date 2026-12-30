@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { InstallButton } from "./pwa";
 import { useState } from "react";
-import Image from "next/image";
+import { Orbit } from "./orbit";
 import {
   ArrowRight,
   CalendarDays,
@@ -23,7 +23,7 @@ const tools = [
     icon: CalendarDays,
     name: "Timetable",
     heading: "See your day at a glance",
-    text: "Add lectures, breaks and practicals. See what’s happening now, where to go next and how long you have to get there.",
+    text: "Upload a timetable, check the classes we find and add them to your calendar. See what’s happening now and where to go next.",
     page: 4,
     rows: [
       ["09:00", "Data Structures", "Room 301"],
@@ -99,15 +99,20 @@ export function Home({
           {configured ? "Sign in with Google" : "Device access"} <ArrowRight />
         </Button>
       </nav>
-      <section className="landscape" id="home">
-        <Image src="/campus.png" alt="" fill priority sizes="100vw" />
+      <section className="launch" id="home">
+        <Orbit />
         <div>
+          <small className="eyebrow">
+            <span /> THE STUDENT WORKSPACE
+          </small>
           <h1>
-            Your semester, <i>simplified.</i>
+            Your semester,
+            <br />
+            <i>simplified.</i>
           </h1>
           <p>
-            Plan your classes, organise notes and stay ahead of deadlines in one
-            student workspace.
+            Turn a timetable into a weekly plan, sync Google Classroom and keep
+            every deadline in sight.
           </p>
           <div className="start">
             <Button onClick={() => open(false)}>
@@ -142,7 +147,7 @@ export function Home({
             </button>
           ))}
         </div>
-        <div className="tourbody">
+        <div className="tourbody" key={selected.name}>
           <div>
             <h3>{selected.heading}</h3>
             <p>{selected.text}</p>

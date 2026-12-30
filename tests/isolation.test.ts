@@ -130,6 +130,26 @@ test("full migration, authenticated API isolation and idempotent sync", async (t
   );
   assert.equal((await (await GET(req())).json()).rows[0].title, "Mine");
   assert.equal(await db.personalNote.count(), 2);
+  const { POST: importSchedule } = await import("../app/api/timetable/route");
+  const lecture = {
+    title: "Lecture",
+    day: "Monday",
+    start: "11:00",
+    end: "12:00",
+    room: "A1",
+    userId: "b",
+  };
+  const upload = (data: unknown) =>
+    importSchedule(req("POST", data, "/api/timetable"));
+  assert.equal(
+    (await upload([lecture, { ...lecture, start: "24:30" }])).status,
+    400,
+  );
+  assert.equal(await db.timetableSession.count(), 0);
+  assert.equal((await (await upload([lecture, lecture])).json()).count, 1);
+  assert.equal((await (await upload([lecture])).json()).count, 0);
+  assert.equal(await db.timetableSession.count({ where: { userId: "a" } }), 1);
+  assert.equal(await db.timetableSession.count({ where: { userId: "b" } }), 0);
   assert.equal(
     (
       await PUT(

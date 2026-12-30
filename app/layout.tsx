@@ -1,10 +1,11 @@
 import { Pwa } from "./pwa";
 export const viewport = {
-  themeColor: "#2756e8",
+  themeColor: "#4333b7",
   width: "device-width",
   initialScale: 1,
 };
 import "./globals.css";
+import "./motion.css";
 export const metadata = {
   manifest: "/manifest.webmanifest",
   icons: { apple: "/semester-180.png" },

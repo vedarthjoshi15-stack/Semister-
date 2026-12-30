@@ -3,10 +3,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { InstallButton } from "./pwa";
 import { departmentId } from "@/lib/nmiet";
+import Image from "next/image";
+import { Importer } from "./importer";
+import { StudentHelp } from "./student-help";
+import { sameDay, type Lesson } from "@/lib/schedule";
 import { Home } from "./home";
 import { signOut } from "next-auth/react";
 import {
-  Layers,
+  FileUp,
   LayoutDashboard,
   FolderOpen,
   GraduationCap,
@@ -88,7 +92,7 @@ function Brand() {
   return (
     <div className="brand">
       <span>
-        <Layers size={26} strokeWidth={2.5} />
+        <Image src="/mark.svg" width={44} height={44} alt="" unoptimized />
       </span>
       <div>
         Semester<small>By Vyoma</small>
@@ -118,6 +122,7 @@ export default function Workspace({ configured }: { configured: boolean }) {
     [sort, order] = useState("Newest"),
     [month, shift] = useState(0),
     [recent, visit] = useState<string[]>([]);
+  const [source, setSource] = useState<File>();
   const [saved, setSaved] = useState(false);
   const demo = mode === "demo",
     device = mode === "device",
@@ -223,6 +228,31 @@ export default function Workspace({ configured }: { configured: boolean }) {
     } else sessionStorage.setItem("demo", JSON.stringify(next));
     update({ rows: next });
   }
+  function review(file?: File) {
+    setSource(file);
+    show("import");
+  }
+  async function importLessons(items: Lesson[]) {
+    if (offline)
+      local([
+        ...items.map((v) => ({
+          ...v,
+          id: crypto.randomUUID(),
+          kind: "timetableSession" as const,
+          category: /\blab\b|practical/i.test(v.title)
+            ? "Practical"
+            : "Lecture",
+          created: new Date().toISOString(),
+        })),
+        ...rows,
+      ]);
+    else {
+      await request("timetable", "POST", items);
+      update(await request("workspace"));
+    }
+    shift(0);
+    go(7);
+  }
   async function commit(i: Item, file?: FormData) {
     if (offline)
       local([
@@ -239,6 +269,9 @@ export default function Workspace({ configured }: { configured: boolean }) {
     }
     show("");
     if (i.kind === "academicProfile" && !profile) go(0);
+    const uploaded = file?.get("file");
+    if (file?.get("category") === "Timetable" && uploaded instanceof File)
+      review(uploaded);
   }
   async function run(f: () => Promise<void>) {
     wait(true);
@@ -760,6 +793,14 @@ export default function Workspace({ configured }: { configured: boolean }) {
             <ChevronRight />
           </button>
         </div>
+        <div className="actions calendar-key">
+          <Button variant="outline" onClick={() => review()}>
+            <FileUp />
+            Upload timetable
+          </Button>
+          <span>Weekly classes</span>
+          <span>Deadlines</span>
+        </div>
         <div className="calendar">
           {days.map((d) => (
             <b key={d}>{d.slice(0, 3)}</b>
@@ -790,6 +831,20 @@ export default function Workspace({ configured }: { configured: boolean }) {
                   }
                 >
                   {n + 1}
+                  {sessions
+                    .filter((i) => sameDay(i, date))
+                    .map((i) => (
+                      <button
+                        className="class-event"
+                        key={i.id}
+                        title={[i.title, i.start + "–" + i.end, i.room]
+                          .filter(Boolean)
+                          .join(" · ")}
+                        onClick={() => detail(i)}
+                      >
+                        <time>{i.start}</time> {i.title}
+                      </button>
+                    ))}
                   {tasks
                     .filter((t) => t.due && stamp(t.due) === dateKey)
                     .map((t) => (
@@ -1021,8 +1076,15 @@ export default function Workspace({ configured }: { configured: boolean }) {
           <>
             <div className="actions">
               {create("timetableSession", "Add session")}
-              {upload("Timetable")}
+              <Button onClick={() => review()}>
+                <FileUp />
+                Upload timetable
+              </Button>
             </div>
+            <p className="schedule-note">
+              Import a PDF, photo or CSV to create weekly classes. Check your
+              times before adding them to Calendar.
+            </p>
             {tabs(["All", ...days])}
             {days
               .filter((d) => filter === "All" || filter === d)
@@ -1100,16 +1162,11 @@ export default function Workspace({ configured }: { configured: boolean }) {
           </>
         );
       case 6:
-        return data.ai ? (
-          <Tutor files={files} />
-        ) : (
-          panel(
-            "AI Assistant",
-            <p>
-              Gemini requires administrator configuration. No documents have
-              been shared.
-            </p>,
-          )
+        return (
+          <>
+            <StudentHelp />
+            {data.ai && <Tutor files={files} />}
+          </>
         );
       case 7:
         return calendar();
@@ -1265,6 +1322,11 @@ export default function Workspace({ configured }: { configured: boolean }) {
           {i.google ? "Google Classroom" : "Personal"} · {label(i.kind)}
         </small>
         <h2>{i.title}</h2>
+        {i.kind === "timetableSession" && (
+          <p>
+            Every {i.day} · {i.start}–{i.end} {i.room && " · " + i.room}
+          </p>
+        )}
         <p>
           {[
             i.subject,
@@ -1299,6 +1361,23 @@ export default function Workspace({ configured }: { configured: boolean }) {
         )}
         {i.kind === "personalFile" && (
           <>
+            {i.category === "Timetable" && (
+              <Button
+                onClick={() =>
+                  run(async () => {
+                    const r = await fetch(
+                      "/api/files?id=" + encodeURIComponent(i.id),
+                    );
+                    if (!r.ok) throw Error("File unavailable");
+                    review(
+                      new File([await r.blob()], i.title, { type: i.mime }),
+                    );
+                  })
+                }
+              >
+                Analyse timetable
+              </Button>
+            )}
             <iframe title="Preview" src={"/api/files?id=" + i.id} />
             <a className="link" href={"/api/files?download&id=" + i.id}>
               Download
@@ -1482,7 +1561,7 @@ export default function Workspace({ configured }: { configured: boolean }) {
             {profile?.title[0]?.toUpperCase() || "S"}
           </button>
         </header>
-        <main>
+        <main key={page}>
           {alerts}
           {page !== 0 && <h1>{nav[page]}</h1>}
           {content()}
@@ -1493,7 +1572,13 @@ export default function Workspace({ configured }: { configured: boolean }) {
           legal
         ) : (
           <Modal close={() => show("")}>
-            {modal === "edit" && focus ? (
+            {modal === "import" ? (
+              <Importer
+                file={source}
+                sessions={sessions}
+                save={importLessons}
+              />
+            ) : modal === "edit" && focus ? (
               <Editor initial={focus} rows={rows} save={commit} zone={zone} />
             ) : modal === "detail" && focus ? (
               details(focus)

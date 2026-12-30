@@ -38,6 +38,19 @@ export default function Privacy() {
         explicitly agree to send them. Classroom resources are not automatically
         sent to Gemini.
       </p>
+      <h2>Timetables and ChatGPT</h2>
+      <p>
+        The direct timetable importer reads a photo or PDF in your browser. When
+        you confirm an import, classes are saved in your chosen workspace.
+        Academic Drive uploads are stored separately.
+      </p>
+      <p>
+        The optional ChatGPT connection provides public help and document links.
+        If you ask ChatGPT to check a timetable, the server receives the text
+        sent with that request. It does not save that text in your student
+        workspace. Keep private account details and student records out of
+        requests.
+      </p>
       <h2>Your choices</h2>
       <p>
         Use Settings to export records or delete a connected account. Save any

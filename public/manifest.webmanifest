@@ -6,7 +6,7 @@
   "scope": "/",
   "display": "standalone",
   "background_color": "#f6f8fc",
-  "theme_color": "#2756e8",
+  "theme_color": "#4333b7",
   "description": "Plan classes, track assignments and browse NMIET syllabi.",
   "categories": ["education", "productivity"],
   "icons": [

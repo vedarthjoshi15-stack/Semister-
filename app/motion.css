@@ -1,0 +1,459 @@
+:root,
+.app:not(.dark) {
+  --accent: #5642cb;
+  --tint: #eeeaff;
+  --bg: #f5f5fb;
+  --ink: #1d1a3b;
+  --soft: #62617d;
+  --line: #e4e2f1;
+}
+.brand span,
+.homepage nav .brand span {
+  background: none;
+  box-shadow: 0 6px 18px #32247720;
+  display: block;
+  width: 42px;
+  height: 42px;
+}
+.brand img {
+  width: 100%;
+  height: 100%;
+}
+.primary {
+  background: linear-gradient(115deg, #6754df, #4d39c2);
+  box-shadow: 0 5px 12px #4333b722;
+}
+.primary:hover:not(:disabled) {
+  background: #4632ac;
+}
+button,
+a {
+  transition:
+    color 0.2s,
+    transform 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #a996ff;
+  outline-offset: 3px;
+}
+.primary:hover,
+.outline-btn:hover,
+.choices button:hover,
+.brand:hover span {
+  transform: translateY(-2px);
+}
+.homepage .launch {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: white;
+  background:
+    radial-gradient(ellipse at 86% 38%, #5540b5 0, transparent 53%),
+    linear-gradient(120deg, #171632, #201a4c 58%, #382993);
+  padding: clamp(44px, 4vw, 84px) max(6vw, calc((100vw - 1300px) / 2));
+  min-height: clamp(515px, 43vw, 740px);
+}
+.launch:before,
+.app .welcome:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#f4eaff09 1px, transparent 1px),
+    linear-gradient(90deg, #f4eaff09 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.launch > div {
+  grid-column: 1;
+  grid-row: 1;
+  animation: enter 0.7s both;
+}
+.launch h1 {
+  font:
+    600 clamp(44px, 5.8vw, 88px)/1.04 "Segoe UI",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.069em;
+  margin: 20px 0;
+}
+.launch i {
+  font:
+    italic 1.08em/1 Georgia,
+    serif;
+  color: #91f4d8;
+  letter-spacing: -0.058em;
+}
+.launch p {
+  color: #d4d1ee;
+  max-width: 26em;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.6;
+  margin: 22px 0 29px;
+}
+.launch .start {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.launch .start .primary,
+.app .welcome .primary {
+  background: #93f4d7;
+  color: #132541;
+}
+.launch .start .primary:hover,
+.app .welcome .primary:hover {
+  background: #c3fbe9;
+  color: #132541;
+}
+.launch .outline-btn {
+  border-color: #ffffff55;
+  background: #ffffff0d;
+  color: white;
+}
+.launch .outline-btn:hover {
+  background: #ffffff20;
+  color: white;
+}
+.eyebrow {
+  letter-spacing: 0.18em;
+  font-size: 11px;
+  color: #d6d1ff;
+  font-weight: 700;
+}
+.eyebrow span {
+  display: inline-block;
+  background: #82f2ce;
+  height: 7px;
+  width: 7px;
+  margin-right: 8px;
+  border-radius: 100%;
+  box-shadow: 0 0 0 5px #82f2ce20;
+}
+.orbit {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 22px 25px #10094440);
+  animation: enter 0.8s both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(-13px);
+  }
+}
+@keyframes flight {
+  50% {
+    transform: translate(16px, -18px) rotate(3deg);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes glow {
+  to {
+    opacity: 0.34;
+  }
+}
+@keyframes drift {
+  to {
+    stroke-dashoffset: -130;
+  }
+}
+.orbit .levitate,
+.orbit .float-clock,
+.orbit .sheet {
+  animation: bob 3s ease-in-out infinite alternate;
+}
+.orbit .float-clock {
+  animation-delay: -2s;
+  animation-duration: 4s;
+}
+.orbit .sheet {
+  animation-delay: -1s;
+  animation-duration: 2.6s;
+}
+.orbit .minute {
+  transform-origin: 448px 109px;
+  animation: spin 15s linear infinite;
+}
+.orbit .dash {
+  animation: drift 12s linear infinite;
+}
+.orbit .twinkle {
+  animation: glow 1.8s infinite alternate;
+}
+.orbit .glide {
+  animation: flight 5s ease-in-out infinite;
+}
+.homepage .quick-access {
+  background: #f6f4ff;
+  padding-block: 14px;
+}
+.homepage .tourbody {
+  background: linear-gradient(125deg, #f2efff, #e7f9fa);
+  animation: enter 0.4s both;
+}
+.homepage .choices button[aria-pressed="true"] {
+  background: #5240bf;
+  border-color: #5240bf;
+  color: white;
+}
+.homepage .tour > small,
+.homepage .sample strong {
+  color: #5642cb;
+}
+.app .welcome {
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 85% 33%, #695ae0, transparent 48%),
+    linear-gradient(120deg, #211b50, #3d319c);
+  color: white;
+  border-radius: 22px;
+  padding: 34px;
+}
+.app .welcome h1,
+.app .welcome small,
+.app .welcome p {
+  color: #fff;
+}
+.app .welcome small {
+  color: #acefdf;
+}
+.welcome .campus g:first-of-type {
+  animation: bob 5s ease-in-out infinite alternate;
+}
+.app .body main {
+  animation: enter 0.32s both;
+}
+.app .panel,
+.support .panel {
+  border-radius: 18px;
+  box-shadow: 0 5px 18px #33206706;
+  transition: box-shadow 0.25s;
+}
+.app .panel:hover {
+  box-shadow: 0 8px 25px #33206710;
+}
+.app .sidebar {
+  overflow-y: auto;
+}
+.app .sidebar button.active {
+  background: #5742c6;
+  color: white;
+  box-shadow: 0 5px 15px #5843d426;
+}
+.app .sidebar button:hover:not(.active) {
+  transform: translateX(3px);
+}
+.app header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(14px);
+}
+.app .calendar button {
+  padding: 5px;
+  border-radius: 6px;
+  margin: 3px 0;
+}
+.app .calendar .class-event {
+  background: #daf7ee;
+  color: #125a50;
+}
+.class-event time {
+  font-weight: 700;
+}
+.calendar-key span:before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: #40b69e;
+  margin-right: 5px;
+}
+.calendar-key span + span:before {
+  background: #8c78ec;
+}
+.schedule-note {
+  margin-bottom: 18px;
+  color: var(--soft);
+}
+.support {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.support details {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+.support summary,
+.importer summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.support p,
+.support h2,
+.support ol,
+.importer details {
+  margin: 14px 0;
+}
+.support ol {
+  list-style: decimal;
+  padding-left: 20px;
+}
+.support li {
+  margin-bottom: 8px;
+}
+.support code {
+  display: block;
+  padding: 10px;
+  background: var(--tint);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  margin-top: 8px;
+}
+dialog:has(.importer) {
+  width: min(760px, 95vw);
+  overflow: auto;
+}
+.drop {
+  background: var(--tint);
+  border: 1px dashed var(--accent);
+  padding: 18px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.drop input {
+  background: var(--paper);
+  font-size: 14px;
+}
+.lesson {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.8fr 1fr 30px;
+  gap: 6px;
+  margin: 12px 0;
+  min-width: 0;
+}
+.lesson input,
+.lesson select {
+  padding: 8px 5px;
+  min-width: 0;
+}
+.lesson legend {
+  font-weight: 600;
+  color: var(--accent);
+}
+.importer > button {
+  position: sticky;
+  bottom: 0;
+}
+@media (max-width: 900px) {
+  .support {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .launch .start button {
+    font-size: 13px;
+    padding: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .homepage .launch {
+    grid-template-columns: 1fr;
+    padding: 44px 14px 16px;
+    text-align: center;
+  }
+  .launch h1 {
+    font-size: clamp(39px, 10.7vw, 62px);
+    margin: 15px auto;
+  }
+  .launch p {
+    margin: 14px auto 20px;
+    font-size: 16px;
+  }
+  .launch .start {
+    justify-content: center;
+    gap: 8px;
+  }
+  .orbit {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(90%, 365px);
+    margin: 8px auto 0;
+  }
+  .app .welcome {
+    padding: 24px;
+  }
+  .app .calendar button {
+    font-size: 10px;
+    padding: 4px 1px;
+    max-height: 49px;
+    overflow: hidden;
+  }
+  .class-event time {
+    display: block;
+  }
+  .lesson {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lesson input[aria-label="Subject"] {
+    grid-column: span 2;
+  }
+  .lesson button {
+    min-height: 38px;
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .homepage nav .brand span {
+    width: 30px;
+    height: 30px;
+  }
+  .homepage nav .brand {
+    font-size: 16px;
+  }
+  .homepage nav .outline-btn {
+    padding: 8px;
+  }
+  .launch .start button {
+    padding: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
